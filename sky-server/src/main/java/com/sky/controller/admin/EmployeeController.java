@@ -8,6 +8,12 @@ import com.sky.result.Result;
 import com.sky.service.EmployeeService;
 import com.sky.utils.JwtUtil;
 import com.sky.vo.EmployeeLoginVO;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.ApiParam;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -24,6 +30,8 @@ import java.util.Map;
 @RestController
 @RequestMapping("/admin/employee")
 @Slf4j
+//@Tag(name = "员工管理")
+@Api(tags = "员工相关接口")
 public class EmployeeController {
 
     @Autowired
@@ -37,8 +45,10 @@ public class EmployeeController {
      * @param employeeLoginDTO
      * @return
      */
+//    @Operation(summary = "员工登录")
+    @ApiOperation(value = "员工登录")
     @PostMapping("/login")
-    public Result<EmployeeLoginVO> login(@RequestBody EmployeeLoginDTO employeeLoginDTO) {
+    public Result<EmployeeLoginVO> login(@ApiParam(name = "员工登录信息") @RequestBody EmployeeLoginDTO employeeLoginDTO) {
         log.info("员工登录：{}", employeeLoginDTO);
 
         Employee employee = employeeService.login(employeeLoginDTO);
@@ -66,6 +76,7 @@ public class EmployeeController {
      *
      * @return
      */
+    @ApiOperation(value = "退出登录")
     @PostMapping("/logout")
     public Result<String> logout() {
         return Result.success();
