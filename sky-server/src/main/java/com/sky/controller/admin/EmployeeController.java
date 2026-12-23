@@ -1,6 +1,7 @@
 package com.sky.controller.admin;
 
 import com.sky.constant.JwtClaimsConstant;
+import com.sky.dto.EmployeeDTO;
 import com.sky.dto.EmployeeLoginDTO;
 import com.sky.entity.Employee;
 import com.sky.properties.JwtProperties;
@@ -70,6 +71,22 @@ public class EmployeeController {
 
         return Result.success(employeeLoginVO);
     }
+
+
+    /**
+     * 新增
+     *
+     * @return
+     */
+    @ApiOperation(value = "新增员工")
+    @PostMapping()
+    public Result<EmployeeDTO> addEmp (@ApiParam(name = "新增员工信息") @RequestBody EmployeeDTO employeeDTO) {
+        System.out.println("employeeDTO = " + employeeDTO);
+        this.employeeService.addEmp(employeeDTO);
+        return Result.success();
+    }
+
+
 
     /**
      * 退出
