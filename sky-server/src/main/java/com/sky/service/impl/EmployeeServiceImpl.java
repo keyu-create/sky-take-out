@@ -74,10 +74,10 @@ public class EmployeeServiceImpl implements EmployeeService {
     @Override
     public void addEmp(EmployeeDTO employeeDTO) {
         Employee employee = new Employee();
-        employee.setCreateUser(BaseContext.getCurrentId());
-        employee.setUpdateUser(BaseContext.getCurrentId());
-        employee.setCreateTime(LocalDateTime.now());
-        employee.setUpdateTime(LocalDateTime.now());
+//        employee.setCreateUser(BaseContext.getCurrentId());
+//        employee.setUpdateUser(BaseContext.getCurrentId());
+//        employee.setCreateTime(LocalDateTime.now());
+//        employee.setUpdateTime(LocalDateTime.now());
         employee.setPassword(DigestUtils.md5DigestAsHex(PasswordConstant.DEFAULT_PASSWORD.getBytes(StandardCharsets.UTF_8)));
         employee.setStatus(StatusConstant.ENABLE);
         BeanUtils.copyProperties(employeeDTO, employee);
@@ -94,8 +94,7 @@ public class EmployeeServiceImpl implements EmployeeService {
 
     @Override
     public void empStatusChange(Integer status, Long id) {
-        Employee employee = Employee.builder().id(id).status(status).build();
-        System.out.println("employee = " + employee);
+        Employee employee = Employee.builder().status(status).build();
         this.employeeMapper.updateEmpData(employee);
     }
 }
