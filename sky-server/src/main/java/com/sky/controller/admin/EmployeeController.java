@@ -12,6 +12,7 @@ import com.sky.service.EmployeeService;
 import com.sky.utils.JwtUtil;
 import com.sky.vo.EmployeeLoginVO;
 import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiModelProperty;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiParam;
 import io.swagger.v3.oas.annotations.Operation;
@@ -74,7 +75,6 @@ public class EmployeeController {
 
     /**
      * 新增
-     *
      * @return
      */
     @ApiOperation(value = "新增员工")
@@ -83,7 +83,10 @@ public class EmployeeController {
         this.employeeService.addEmp(employeeDTO);
         return Result.success();
     }
-
+    /**
+     * 员工分页查询
+     * @return
+     */
     @ApiOperation(value = "员工分页查询")
     @GetMapping("/page")
     public Result<PageResult> getEmpPageData(@ApiParam(name = "分页查询参数") EmployeePageQueryDTO query) {
@@ -91,6 +94,21 @@ public class EmployeeController {
         return Result.success(pageResult);
     }
 
+    /**
+     * 启用禁用员工账号
+     * @return
+     */
+    @ApiOperation(value = "启用、禁用员工")
+    @PostMapping("/status/{status}")
+    public Result<Void> empStatusChange(
+            @Parameter(description = "员工状态：1启用，0禁用",required = true)
+            @PathVariable("status") Integer status,
+            @Parameter(description = "员工ID", required = true)
+            @RequestParam("id") Long id) {
+
+        this.employeeService.empStatusChange(status, id);
+        return Result.success();
+    }
 
     /**
      * 退出

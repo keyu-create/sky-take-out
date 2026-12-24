@@ -91,4 +91,11 @@ public class EmployeeServiceImpl implements EmployeeService {
         List<Employee> result = employees1.getResult();
         return new PageResult(employees1.getTotal(), result);
     }
+
+    @Override
+    public void empStatusChange(Integer status, Long id) {
+        Employee employee = Employee.builder().id(id).status(status).build();
+        System.out.println("employee = " + employee);
+        this.employeeMapper.updateEmpData(employee);
+    }
 }

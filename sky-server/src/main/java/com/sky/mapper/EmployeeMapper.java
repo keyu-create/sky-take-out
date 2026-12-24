@@ -27,4 +27,6 @@ public interface EmployeeMapper {
     void addEmpdata(Employee employeeDTO);
 
     Page<Employee> queryPageData(EmployeePageQueryDTO query);
+
+    void updateEmpData(Employee employee);
 }
