@@ -20,4 +20,8 @@ public interface EmployeeService {
     PageResult queryPage(EmployeePageQueryDTO query);
 
     void empStatusChange(Integer status, Long id);
+
+    Employee getEmpById(Integer id);
+
+    void updateEmp(EmployeeDTO emp);
 }

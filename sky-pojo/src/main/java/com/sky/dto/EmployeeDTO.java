@@ -21,5 +21,4 @@ public class EmployeeDTO implements Serializable {
     private String sex;
     @ApiModelProperty("身份证号")
     private String idNumber;
-
 }

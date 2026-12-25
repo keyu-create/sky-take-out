@@ -100,13 +100,38 @@ public class EmployeeController {
      */
     @ApiOperation(value = "启用、禁用员工")
     @PostMapping("/status/{status}")
-    public Result<Void> empStatusChange(
+    public Result<Void> empStatusChangeHandler(
             @Parameter(description = "员工状态：1启用，0禁用",required = true)
             @PathVariable("status") Integer status,
             @Parameter(description = "员工ID", required = true)
             @RequestParam("id") Long id) {
 
+        System.out.println("修改员工status，" + status + "----" + id);
         this.employeeService.empStatusChange(status, id);
+        return Result.success();
+    }
+
+
+    /*
+    *   根据ID查询员工
+    *
+    *   @return Employee
+    * */
+    @ApiOperation(value = "根据ID查询员工信息")
+    @GetMapping("/{id}")
+    public Result<Employee> getEmpDataById(@Parameter(description = "员工ID") @PathVariable("id") Integer id) {
+        Employee empData = this.employeeService.getEmpById(id);
+        return Result.success(empData);
+    }
+
+    /*
+    *   修改员工信息
+    *   @return void
+    * */
+    @ApiOperation(value = "修改员工信息")
+    @PutMapping()
+    public Result<Void> modifyEmp (@RequestBody EmployeeDTO empInfo) {
+        this.employeeService.updateEmp(empInfo);
         return Result.success();
     }
 
